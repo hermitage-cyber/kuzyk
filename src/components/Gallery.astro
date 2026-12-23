@@ -1,0 +1,47 @@
+---
+import type { Photo } from '../lib/site';
+
+interface Props {
+  photos: Photo[];
+  label: string;
+  autoplay?: boolean;
+}
+
+const { photos, label, autoplay = false } = Astro.props;
+---
+<div class="gallery" data-gallery data-autoplay={autoplay ? 'true' : 'false'} role="group" aria-label={label}>
+  <div class="gallery__viewport">
+    {photos.map((photo, index) => (
+      <figure data-slide>
+        <a class="gallery__photo" href={photo.src} data-photo aria-label={`Увеличить фото: ${photo.caption}`}>
+          <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+        </a>
+        <figcaption>{photo.caption}</figcaption>
+      </figure>
+    ))}
+    {photos.length > 1 && (
+      <div class="gallery__arrows" data-gallery-controls hidden>
+        <button class="gallery__arrow gallery__arrow--previous" type="button" aria-label="Предыдущий слайд" data-step="-1"></button>
+        <button class="gallery__arrow gallery__arrow--next" type="button" aria-label="Следующий слайд" data-step="1"></button>
+      </div>
+    )}
+  </div>
+  {photos.length > 1 && (
+    <div class="gallery__controls" data-gallery-controls hidden>
+      <div class="gallery__dots" aria-label="Выбор слайда">
+        {photos.map((photo, index) => (
+          <button type="button" data-dot={index} aria-label={`Слайд ${index + 1}: ${photo.caption}`} aria-current={index === 0 ? 'true' : undefined}></button>
+        ))}
+      </div>
+      {autoplay && <button type="button" class="gallery__autoplay" data-autoplay-toggle>Пауза</button>}
+    </div>
+  )}
+  <p class="visually-hidden" aria-live="polite" data-gallery-status></p>
+  <dialog class="lightbox" aria-label="Просмотр фотографии" data-lightbox>
+    <button class="close-button lightbox__close" type="button" aria-label="Закрыть фотографию" data-lightbox-close autofocus></button>
+    <figure>
+      <img data-lightbox-image alt="" />
+      <figcaption data-lightbox-caption></figcaption>
+    </figure>
+  </dialog>
+</div>

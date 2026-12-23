@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Gallery from '../../components/Gallery.astro';
+import SiteMenu from '../../components/SiteMenu.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { excursionPath, publishedExcursions } from '../../lib/excursions';
+
+export async function getStaticPaths() {
+  return (await publishedExcursions()).map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'excursions'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, seoTitle, description, slug, gallery } = entry.data;
+---
+<BaseLayout
+  title={seoTitle ?? `${title} — экскурсии Вадима Райникова`}
+  description={description}
+  canonicalPath={excursionPath(slug)}
+  image={gallery[0]?.src}
+>
+  <SiteMenu />
+  <main class="inner-page" id="main" tabindex="-1">
+    <article>
+      <header class="frame frame--article">
+        <a class="back-link" href="/excursions/">Все экскурсии</a>
+        <h1 class="section-title">{title}</h1>
+      </header>
+      {gallery.length > 0 && <div class="inner-page__gallery"><Gallery photos={gallery} label={`Фотографии: ${title}`} /></div>}
+      <div class="frame frame--article article-copy">
+        <Content />
+        <a class="article-contact" href="/#rec1324280591">Связаться с гидом</a>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

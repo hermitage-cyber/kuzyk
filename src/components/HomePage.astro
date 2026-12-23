@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactLinks from './ContactLinks.astro';
+import Gallery from './Gallery.astro';
+import SiteMenu from './SiteMenu.astro';
+import { homeMetadata, places } from '../lib/site';
+
+const destinations = ['Златоуст', 'Таганай', 'Тургояк', 'Зюраткуль', 'Уреньга'];
+const credentials = [
+  {
+    title: 'Путешественник и гид с многолетним стажем',
+    text: 'Огромный опыт походов и путешествий разной категории сложности, от пеших прогулок по городу до сложных восхождений на горные вершины.',
+  },
+  {
+    title: 'Краевед и историк',
+    text: 'Много лет посвятил изучению достоверных исторических фактов о Горнозаводской зоне и всегда уделяю особое внимание фотографическим материалам во время экскурсий.',
+  },
+  {
+    title: 'Фотограф и спортсмен',
+    text: 'Увлекаюсь фотографией и спортом. Член фотоклуба "Пегас" и один из организаторов движения "Running Zlatoust".',
+  },
+  {
+    title: 'Автолюбитель',
+    text: 'Путешествую и сопровождаю гостей на личном автомобиле.',
+  },
+];
+---
+<BaseLayout {...homeMetadata} canonicalPath="/">
+  <SiteMenu home />
+  <main id="main" tabindex="-1">
+    <section class="hero" id="rec1323565121" aria-labelledby="hero-title">
+      <picture class="hero__picture">
+        <source media="(max-width: 560px)" srcset="/images/hero-mobile.webp" />
+        <img src="/images/hero.webp" alt="" width="1680" height="1260" fetchpriority="high" />
+      </picture>
+      <div class="hero__content">
+        <h1 id="hero-title">
+          Авторские экскурсии
+          <em>от Вадима Райникова</em>
+        </h1>
+        <ul class="hero__places" aria-label="Направления экскурсий">
+          {destinations.map((destination) => <li>{destination}</li>)}
+        </ul>
+      </div>
+      <div class="hero__credit">
+        <img src="/images/portrait.jpg" alt="Вадим Райников" width="50" height="50" />
+        <p>все представленные на сайте фотографии сделаны автором<br />Златоуст, 2025 год</p>
+      </div>
+    </section>
+
+    <section class="intro" id="rec1323991161" aria-labelledby="intro-title">
+      <div class="frame frame--wide">
+        <h2 id="intro-title">🗝 Индивидуальные экскурсии от коренного жителя Златоуста — настоящего «кузюка»</h2>
+        <p>Окунитесь в настоящую атмосферу Златоуста и Южного Урала вместе с человеком, который знает каждую тропу, легенду и скрытое место.</p>
+        <p class="intro__label">🌲 Вас ждут:</p>
+        <ul>
+          <li>Живописные горы, скалы и озёра — от Семибратки и Таганая до Тургояка и Уреньги.</li>
+          <li>Уникальные истории, которых не найти в путеводителях.</li>
+          <li>Полное внимание: маршруты подстраиваются под ваш ритм и интересы.</li>
+        </ul>
+        <p class="intro__closing">✨ Только природа, искренность и ощущение настоящего путешествия.</p>
+        <ContactLinks variant="intro" />
+      </div>
+    </section>
+
+    <section class="places" id="rec1324082831" aria-labelledby="places-title">
+      <div class="frame places__heading">
+        <h2 class="section-title" id="places-title">Точки притяжения</h2>
+        <p class="section-lead">Места, которые ждут Вас</p>
+      </div>
+      <Gallery photos={places} label="Фотографии Южного Урала" autoplay />
+    </section>
+
+    <section class="about" id="rec1324173321" aria-labelledby="about-title">
+      <div class="frame">
+        <h2 class="section-title" id="about-title">Обо мне</h2>
+        <p class="section-lead">Я — гид и коренной житель Златоуста. Более 10 лет путешествую по горам и озёрам Южного Урала и сопровождаю гостей в авторских маршрутах.</p>
+        <ul class="about__list">
+          {credentials.map(({ title, text }) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="contacts" id="rec1324298651" aria-labelledby="contacts-title">
+      <div class="frame frame--wide">
+        <h2 class="section-title" id="contacts-title">Присоединяйтесь в соцсетях — выбирайте маршрут и отправляйтесь со мной навстречу приключениям!</h2>
+      </div>
+      <div class="frame frame--contact" id="rec1324280591">
+        <ContactLinks variant="buttons" />
+      </div>
+    </section>
+  </main>
+</BaseLayout>

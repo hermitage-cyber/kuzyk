@@ -1,0 +1,34 @@
+---
+import { sections } from '../lib/site';
+import ContactLinks from './ContactLinks.astro';
+
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const links = [
+  ...(home ? [] : [{ href: '/', title: 'Главная' }]),
+  ...sections.map(({ id, title }) => ({ href: `${home ? '' : '/'}#${id}`, title })),
+  { href: '/excursions/', title: 'Экскурсии' },
+];
+---
+<header class="site-menu">
+  <button class="menu-toggle" type="button" aria-controls="navigation-panel" aria-expanded="false" aria-label="Навигационное меню" data-menu-open hidden>
+    <span class="menu-bars" aria-hidden="true"></span>
+  </button>
+  <dialog class="menu-panel" id="navigation-panel" aria-label="Навигационное меню">
+    <div class="menu-panel__inner">
+      <button class="close-button menu-panel__close" type="button" aria-label="Закрыть меню" data-menu-close autofocus></button>
+      <nav aria-label="Разделы сайта">
+        {links.map(({ href, title }) => <a href={href}>{title}</a>)}
+      </nav>
+      <ContactLinks variant="menu" />
+    </div>
+  </dialog>
+  <noscript>
+    <nav class="fallback-nav frame" aria-label="Разделы сайта">
+      {links.map(({ href, title }) => <a href={href}>{title}</a>)}
+    </nav>
+  </noscript>
+</header>

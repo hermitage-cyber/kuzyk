@@ -1,0 +1,33 @@
+---
+import { emailUrl, vkUrl } from '../lib/site';
+
+interface Props {
+  variant: 'intro' | 'menu' | 'buttons';
+}
+
+const { variant } = Astro.props;
+const iconOnly = variant !== 'buttons';
+---
+<div class:list={['contact-links', `contact-links--${variant}`]}>
+  <button class="contact-link contact-link--whatsapp" type="button" data-whatsapp={variant === 'intro' ? 'with-greeting' : 'plain'} aria-label={iconOnly ? 'Написать в WhatsApp' : undefined} hidden>
+    <span class="contact-icon contact-icon--whatsapp" aria-hidden="true">☎</span>
+    {!iconOnly && <span>WhatsApp</span>}
+  </button>
+  <a class="contact-link contact-link--vk" href={vkUrl} rel="noreferrer" aria-label={iconOnly ? 'ВКонтакте' : undefined}>
+    <span class="contact-icon contact-icon--vk" aria-hidden="true">VK</span>
+    {!iconOnly && <span>VK</span>}
+  </a>
+  {variant !== 'intro' && variant !== 'menu' && (
+    <a class="contact-link contact-link--email" href={emailUrl}>
+      <span class="contact-icon" aria-hidden="true">✉</span>
+      <span>Email</span>
+    </a>
+  )}
+  <div class="phone-contact">
+    <button class="contact-link contact-link--phone" type="button" data-reveal-phone aria-label={iconOnly ? 'Показать телефон' : undefined} hidden>
+      <span class="contact-icon" aria-hidden="true">☎</span>
+      {!iconOnly && <span>Показать телефон</span>}
+    </button>
+    <a class="phone-contact__number" data-phone-number hidden></a>
+  </div>
+</div>

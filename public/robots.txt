@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xn--g1afb8a6c.xn--p1ai/sitemap.xml

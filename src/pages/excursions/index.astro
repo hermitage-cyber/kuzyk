@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteMenu from '../../components/SiteMenu.astro';
+import { excursionPath, publishedExcursions } from '../../lib/excursions';
+
+const excursions = await publishedExcursions();
+---
+<BaseLayout
+  title="Экскурсии — Вадим Райников"
+  description="Авторские экскурсии по Златоусту и Южному Уралу с Вадимом Райниковым."
+  canonicalPath="/excursions/"
+>
+  <SiteMenu />
+  <main class="inner-page" id="main" tabindex="-1">
+    <div class="frame frame--wide">
+      <a class="back-link" href="/">Главная</a>
+      <h1 class="section-title">Экскурсии</h1>
+      {excursions.length === 0 && <p>Маршруты можно обсудить <a href="/#rec1324280591">напрямую с гидом</a>.</p>}
+      <ul class="excursion-list">
+        {excursions.map(({ data }) => {
+          const photo = data.gallery[0];
+          return (
+            <li>
+              <a class="excursion-card" href={excursionPath(data.slug)}>
+                {photo && <img src={photo.src} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />}
+                <div>
+                  <h2>{data.title}</h2>
+                  <p>{data.description}</p>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </main>
+</BaseLayout>
