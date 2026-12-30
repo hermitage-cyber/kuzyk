@@ -17,17 +17,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-reveal-
   });
 }
 
-for (const button of document.querySelectorAll<HTMLButtonElement>('[data-whatsapp]')) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const url = new URL(`https://wa.me/${phone()}`);
-    if (button.dataset.whatsapp === 'with-greeting') {
-      url.searchParams.set('text', 'Добрый день! Хочу попасть к Вам на экскурсию!');
-    }
-    window.open(url, '_blank', 'noopener,noreferrer');
-  });
-}
-
 function connectDialog(dialog: HTMLDialogElement, closeButton: HTMLButtonElement) {
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {

@@ -1,5 +1,5 @@
 ---
-import { emailUrl, vkUrl } from '../lib/site';
+import { emailUrl, maxUrl, vkUrl } from '../lib/site';
 
 interface Props {
   variant: 'intro' | 'menu' | 'buttons';
@@ -9,10 +9,10 @@ const { variant } = Astro.props;
 const iconOnly = variant !== 'buttons';
 ---
 <div class:list={['contact-links', `contact-links--${variant}`]}>
-  <button class="contact-link contact-link--whatsapp" type="button" data-whatsapp={variant === 'intro' ? 'with-greeting' : 'plain'} aria-label={iconOnly ? 'Написать в WhatsApp' : undefined} hidden>
-    <span class="contact-icon contact-icon--whatsapp" aria-hidden="true">☎</span>
-    {!iconOnly && <span>WhatsApp</span>}
-  </button>
+  <a class="contact-link contact-link--max" href={maxUrl} rel="noreferrer" aria-label={iconOnly ? 'Написать в MAX' : undefined}>
+    <span class="contact-icon contact-icon--max" aria-hidden="true">MAX</span>
+    {!iconOnly && <span>MAX</span>}
+  </a>
   <a class="contact-link contact-link--vk" href={vkUrl} rel="noreferrer" aria-label={iconOnly ? 'ВКонтакте' : undefined}>
     <span class="contact-icon contact-icon--vk" aria-hidden="true">VK</span>
     {!iconOnly && <span>VK</span>}

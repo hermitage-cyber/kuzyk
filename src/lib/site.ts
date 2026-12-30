@@ -10,6 +10,7 @@ export const sections = [
   { id: 'rec1324280591', title: 'Контакты' },
 ] as const;
 
+export const maxUrl = 'https://max.ru/u/f9LHodD0cOKf1khSxpck6hiCBrX45cMWXGt98Iko2AMwX9l1epjGHIC22ho';
 export const vkUrl = 'https://vk.com/id160391619';
 export const emailUrl = 'mailto:war_64@mail.ru';
 

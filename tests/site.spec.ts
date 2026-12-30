@@ -115,8 +115,10 @@ test('контакты раскрываются по действию, сайт 
   await expect(phone).toHaveAttribute('href', `tel:+${expectedDigits}`);
   await expect(phone).toBeFocused();
 
-  await contacts.getByRole('button', { name: 'WhatsApp' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-opened-contact', `https://wa.me/${expectedDigits}`);
+  await expect(contacts.getByRole('link', { name: 'MAX' })).toHaveAttribute(
+    'href',
+    'https://max.ru/u/f9LHodD0cOKf1khSxpck6hiCBrX45cMWXGt98Iko2AMwX9l1epjGHIC22ho',
+  );
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   expect(await page.evaluate(() => document.fonts.check('300 18px Montserrat', 'Златоуст'))).toBe(true);
   expect(requests.some(({ url }) => url.endsWith('/fonts/montserrat-cyrillic.woff2'))).toBe(true);
@@ -133,6 +135,7 @@ test('без JavaScript доступны ссылки и фотографии', 
     await page.goto('/');
     await expect(page.getByRole('navigation', { name: 'Разделы сайта' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Увеличить фото: Хребет Уреньга' })).toHaveAttribute('href', '/images/urenga.jpg');
+    await expect(page.locator('#rec1324280591').getByRole('link', { name: 'MAX' })).toBeVisible();
     await expect(page.locator('#rec1324280591').getByRole('link', { name: 'Email' })).toBeVisible();
   } finally {
     await context.close();

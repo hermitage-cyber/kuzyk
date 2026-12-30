@@ -339,13 +339,7 @@ html:has(dialog[open]) { overflow: hidden; }
   font-weight: 700;
   line-height: 1;
 }
-.contact-icon--whatsapp {
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid currentColor;
-  border-radius: 50% 50% 50% 27%;
-  font-size: 0.66rem;
-}
+.contact-icon--max { font-size: 0.72rem; letter-spacing: -0.04em; }
 .contact-icon--vk { letter-spacing: -0.1em; }
 .contact-links--intro, .contact-links--menu {
   display: flex;
@@ -391,7 +385,7 @@ html:has(dialog[open]) { overflow: hidden; }
   font-weight: 600;
 }
 .contact-links--buttons .contact-icon { position: absolute; left: 1.15rem; }
-.contact-links--buttons .contact-link--whatsapp { background: #27d061; color: #13321e; }
+.contact-links--buttons .contact-link--max { background: #5b4cf5; color: white; }
 .contact-links--buttons .contact-link--vk { background: #0077ff; color: #061528; }
 .contact-links--buttons .contact-link--email { background: #111; color: white; }
 .contact-links--buttons .contact-link--phone {
